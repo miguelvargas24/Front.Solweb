@@ -1,1 +1,20 @@
-<p>sidebar works!</p>
+<div class="logo">
+    <h1 *ngIf="!isCollapsed">Banco de Alimentos</h1>
+    <img *ngIf="isCollapsed" src="/img/Logo_Banco_Alimentos.png" alt="Logo">
+</div>
+<ul nz-menu nzTheme="dark" nzMode="inline" [nzInlineCollapsed]="isCollapsed">
+
+
+    <li nz-submenu nzTitle="Configuración" nzIcon="setting">
+        <ul>
+            <li nz-menu-item nzMatchRouter>
+                <a routerLink="/dashboard/configuration/users">Usuarios</a>
+            </li>
+            <li nz-menu-item nzMatchRouter>
+                <a routerLink="/dashboard/configuration/profiles">Perfiles</a>
+            </li>
+        </ul>
+    </li>
+
+
+</ul>

@@ -1,0 +1,149 @@
+<div class="users-container">
+    <!-- Título de la página -->
+    <div class="page-title-section">
+        <h1 class="page-title">Gestión De Usuarios</h1>
+        <p class="page-subtitle">Inicio / Configuración / Usuarios</p>
+    </div>
+
+    <div class="table-card">
+        <div class="card-header">
+            <h3 class="card-title">Lista De Usuarios</h3>
+            <button nz-button nzType="primary" nzSize="large" (click)="showModal()" class="btn-create">
+                <span nz-icon nzType="plus"></span>
+                Crear Usuario
+            </button>
+        </div>
+
+        <div class="table-operations">
+            <nz-input-group [nzSuffix]="suffixIconSearch" class="search-input">
+                <input type="text" nz-input placeholder="Buscar por email o nombre" [(ngModel)]="searchValue" />
+            </nz-input-group>
+            <ng-template #suffixIconSearch>
+                <span nz-icon nzType="search"></span>
+            </ng-template>
+        </div>
+
+        <nz-table #basicTable [nzData]="users" [nzFrontPagination]="false" [nzLoading]="loading" [nzTotal]="total"
+            [nzPageIndex]="pageIndex" [nzPageSize]="pageSize" (nzPageIndexChange)="onPageIndexChange($event)"
+            [nzShowTotal]="totalTemplate" class="custom-table" nzBordered>
+            <thead>
+                <tr>
+                    <th nzWidth="200px">Email</th>
+                    <th nzWidth="200px">Nombre</th>
+                    <th nzWidth="150px">Perfil</th>
+                    <th nzWidth="120px">Estado</th>
+                    <th nzWidth="200px">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let data of basicTable.data">
+                    <td class="email-cell">{{ data.email }}</td>
+                    <td>{{ data.name }}</td>
+                    <td>
+                        <nz-tag nzColor="blue" class="profile-tag">
+                            {{ data.profile?.name || 'Sin Perfil' }}
+                        </nz-tag>
+                    </td>
+                    <td>
+                        <nz-tag [nzColor]="data.active ? 'success' : 'default'" class="status-tag">
+                            Activo
+                        </nz-tag>
+                    </td>
+                    <td>
+                        <button nz-button nzType="primary" nzSize="small" class="action-btn">
+                            <span nz-icon nzType="edit" nzTheme="outline"></span>
+                            Editar
+                        </button>
+                        <button nz-button nzDanger nzSize="small" (click)="deleteUser(data.idUser)" class="action-btn">
+                            <span nz-icon nzType="delete" nzTheme="outline"></span>
+                            Eliminar
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </nz-table>
+        <ng-template #totalTemplate let-total>
+            <span class="total-text">Total {{ total }} usuarios</span>
+        </ng-template>
+    </div>
+</div>
+
+<nz-modal [(nzVisible)]="isVisible" nzTitle="Registro Usuario" (nzOnCancel)="handleCancel()"
+    [nzFooter]="modalFooter" nzWidth="600px" class="custom-modal">
+    <ng-container *nzModalContent>
+        <form nz-form [nzLayout]="'vertical'" class="user-form">
+            <div nz-row [nzGutter]="16">
+                <div nz-col [nzSpan]="12">
+                    <nz-form-item>
+                        <nz-form-label nzRequired>Perfil</nz-form-label>
+                        <nz-form-control>
+                            <nz-select [(ngModel)]="newUser.profile" name="profile" nzPlaceHolder="Administrador">
+                                <nz-option *ngFor="let profile of profiles" [nzValue]="profile" [nzLabel]="profile.name"></nz-option>
+                            </nz-select>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+                <div nz-col [nzSpan]="12">
+                    <nz-form-item>
+                        <nz-form-label nzRequired>Estado</nz-form-label>
+                        <nz-form-control>
+                            <nz-select [(ngModel)]="newUser.active" name="active" nzPlaceHolder="Activo">
+                                <nz-option [nzValue]="true" nzLabel="Activo">
+                                    <span nz-icon nzType="check-circle" nzTheme="fill" style="color: #52c41a;"></span>
+                                    Activo
+                                </nz-option>
+                                <nz-option [nzValue]="false" nzLabel="Inactivo">
+                                    <span nz-icon nzType="close-circle" nzTheme="fill" style="color: #ff4d4f;"></span>
+                                    Inactivo
+                                </nz-option>
+                            </nz-select>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+            </div>
+
+            <div nz-row [nzGutter]="16">
+                <div nz-col [nzSpan]="12">
+                    <nz-form-item>
+                        <nz-form-label nzRequired>Nombre(s)</nz-form-label>
+                        <nz-form-control>
+                            <input nz-input [(ngModel)]="newUser.name" name="name" placeholder="Nombre" />
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+                <div nz-col [nzSpan]="12">
+                    <nz-form-item>
+                        <nz-form-label>Apellidos</nz-form-label>
+                        <nz-form-control>
+                            <input nz-input [(ngModel)]="lastName" name="lastName" placeholder="Apellidos" />
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+            </div>
+
+            <nz-form-item>
+                <nz-form-label nzRequired>Email</nz-form-label>
+                <nz-form-control>
+                    <input nz-input type="email" [(ngModel)]="newUser.email" name="email" placeholder="user@gmail.com" />
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+                <nz-form-label nzRequired>Contraseña</nz-form-label>
+                <nz-form-control>
+                    <input nz-input type="password" [(ngModel)]="newUser.password" name="password" placeholder="Contraseña" />
+                </nz-form-control>
+            </nz-form-item>
+        </form>
+    </ng-container>
+    <ng-template #modalFooter>
+        <div class="modal-footer">
+            <button nz-button nzType="primary" nzSize="large" (click)="handleOk()" [nzLoading]="isConfirmLoading" class="btn-register">
+                Registro
+            </button>
+            <button nz-button nzType="default" nzSize="large" (click)="handleCancel()" class="btn-cancel">
+                Cancel
+            </button>
+        </div>
+    </ng-template>
+</nz-modal>

@@ -1,0 +1,122 @@
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 450px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.login-card nz-card {
+  border-radius: 12px;
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.logo {
+  width: 120px;
+  height: auto;
+  margin-bottom: 20px;
+  object-fit: contain;
+}
+
+.login-header h2 {
+  font-size: 28px;
+  font-weight: 600;
+  color: #262626;
+  margin-bottom: 8px;
+}
+
+.login-header p {
+  color: #8c8c8c;
+  font-size: 14px;
+  margin: 0;
+}
+
+.login-form {
+  margin-top: 24px;
+}
+
+.login-form nz-form-item {
+  margin-bottom: 20px;
+}
+
+.login-form nz-form-label {
+  font-weight: 500;
+  color: #262626;
+}
+
+.password-toggle {
+  cursor: pointer;
+  color: #8c8c8c;
+  transition: color 0.3s;
+}
+
+.password-toggle:hover {
+  color: #1890ff;
+}
+
+.login-form-forgot {
+  float: right;
+  color: #1890ff;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.login-form-forgot:hover {
+  color: #40a9ff;
+}
+
+.login-form button[nz-button] {
+  height: 42px;
+  font-size: 16px;
+  font-weight: 500;
+  margin-top: 8px;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+  .login-container {
+    padding: 16px;
+  }
+
+  .login-card {
+    max-width: 100%;
+  }
+
+  .logo {
+    width: 100px;
+  }
+
+  .login-header h2 {
+    font-size: 24px;
+  }
+}
+
+/* Animación de entrada */
+.login-card {
+  animation: slideIn 0.4s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,106 @@
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 64px;
+    padding: 0 24px;
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.trigger {
+    font-size: 20px;
+    line-height: 64px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #595959;
+    padding: 0 16px;
+    margin-left: -16px;
+    border-radius: 4px;
+}
+
+.trigger:hover {
+    color: #1890ff;
+    background-color: #f5f5f5;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Badge de Desarrollo/Producción */
+.env-badge {
+    font-size: 13px;
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border: none;
+}
+
+/* Dark Mode Toggle */
+.dark-mode-toggle {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 20px;
+    background-color: #f0f0f0;
+    transition: all 0.3s ease;
+    margin: 0;
+}
+
+.dark-mode-toggle:hover {
+    background-color: #e0e0e0;
+}
+
+::ng-deep .dark-mode-toggle .ant-checkbox {
+    display: none;
+}
+
+::ng-deep .dark-mode-toggle .ant-checkbox + span {
+    padding: 0;
+    display: flex;
+    align-items: center;
+}
+
+.dark-mode-toggle .anticon {
+    font-size: 18px;
+    color: #1890ff;
+}
+
+/* Perfil de Usuario */
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 16px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    background-color: #fafafa;
+}
+
+.user-profile:hover {
+    background-color: #f0f0f0;
+}
+
+.admin-label {
+    font-weight: 500;
+    color: #262626;
+    font-size: 14px;
+}
+
+.user-avatar {
+    background-color: #1890ff;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+::ng-deep .user-avatar .ant-avatar-string {
+    font-weight: 600;
+}

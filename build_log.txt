@@ -1,0 +1,29 @@
+
+> frontend@0.0.0 build
+> ng build
+
+[33mÔØ»[39m Building...
+[32mÔ£ö[39m Building...
+[35mPrerendered 0 static routes.[39m
+Application bundle generation failed. [16.426 seconds] - 2025-11-26T08:47:50.624Z
+
+Ôû▓ [WARNING] NG8113: RouterLinkActive is not used within the template of Sidebar [plugin angular-compiler]
+
+    src/app/core/layout/sidebar/sidebar.ts:8:38:
+      8 Ôöé   imports: [SharedModule, RouterLink, RouterLinkActive],
+        ÔòÁ                                       ~~~~~~~~~~~~~~~~
+
+
+X [ERROR] NG5002: Unexpected closing tag "div". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags [plugin angular-compiler]
+
+    src/app/features/configuration/pages/users/users.component.html:6:0:
+      6 Ôöé </div>
+        ÔòÁ ~~~~~~
+
+  Error occurs in the template of component UsersComponent.
+
+    src/app/features/configuration/pages/users/users.component.ts:11:17:
+      11 Ôöé     templateUrl: './users.component.html',
+         ÔòÁ                  ~~~~~~~~~~~~~~~~~~~~~~~~
+
+

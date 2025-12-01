@@ -1,1 +1,86 @@
-<p>login works!</p>
+<div class="login-container">
+  <div class="login-card">
+    <nz-card>
+      <div class="login-header">
+        <img src="/img/Logo_Banco_Alimentos.png" alt="Logo Banco de Alimentos" class="logo">
+        <h2>Iniciar Sesión</h2>
+        <p>Bienvenido, ingresa tus credenciales</p>
+      </div>
+
+      <form nz-form [formGroup]="validateForm" (ngSubmit)="submitForm()" class="login-form">
+        <!-- Campo de Email -->
+        <nz-form-item>
+          <nz-form-label [nzSpan]="24" nzRequired nzFor="email">
+            Correo Electrónico
+          </nz-form-label>
+          <nz-form-control 
+            [nzSpan]="24" 
+            nzErrorTip="Por favor ingresa un correo válido">
+            <nz-input-group nzPrefixIcon="mail">
+              <input
+                type="email"
+                nz-input
+                formControlName="email"
+                id="email"
+                placeholder="ejemplo@correo.com"
+              />
+            </nz-input-group>
+          </nz-form-control>
+        </nz-form-item>
+
+        <!-- Campo de Contraseña -->
+        <nz-form-item>
+          <nz-form-label [nzSpan]="24" nzRequired nzFor="password">
+            Contraseña
+          </nz-form-label>
+          <nz-form-control 
+            [nzSpan]="24" 
+            nzErrorTip="La contraseña debe tener al menos 6 caracteres">
+            <nz-input-group [nzSuffix]="suffixTemplate" nzPrefixIcon="lock">
+              <input
+                [type]="passwordVisible ? 'text' : 'password'"
+                nz-input
+                formControlName="password"
+                id="password"
+                placeholder="Ingresa tu contraseña"
+              />
+            </nz-input-group>
+            <ng-template #suffixTemplate>
+              <span
+                nz-icon
+                [nzType]="passwordVisible ? 'eye-invisible' : 'eye'"
+                (click)="passwordVisible = !passwordVisible"
+                class="password-toggle"
+              ></span>
+            </ng-template>
+          </nz-form-control>
+        </nz-form-item>
+
+        <!-- Recordarme -->
+        <nz-form-item>
+          <nz-form-control [nzSpan]="24">
+            <label nz-checkbox formControlName="remember">
+              <span>Recordarme</span>
+            </label>
+            <a class="login-form-forgot" href="#">¿Olvidaste tu contraseña?</a>
+          </nz-form-control>
+        </nz-form-item>
+
+        <!-- Botón de Submit -->
+        <nz-form-item>
+          <nz-form-control [nzSpan]="24">
+            <button 
+              nz-button 
+              nzType="primary" 
+              nzBlock 
+              [nzLoading]="loading"
+              [disabled]="!validateForm.valid"
+              type="submit">
+              Iniciar Sesión
+            </button>
+          </nz-form-control>
+        </nz-form-item>
+      </form>
+    </nz-card>
+  </div>
+</div>

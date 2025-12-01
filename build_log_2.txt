@@ -1,0 +1,52 @@
+
+> frontend@0.0.0 build
+> ng build
+
+[33mÔØ»[39m Building...
+[32mÔ£ö[39m Building...
+[35mBrowser bundles[39m     
+[1mInitial chunk files[22m [2m | [22m[1mNames[22m               [2m | [22m [1mRaw size[22m[2m | [22m[1mEstimated transfer size[22m
+[32mchunk-L5ZIA3BS.js[39m   [2m | [22m[2m-[22m                   [2m | [22m  [36m1.20 MB[39m[2m | [22m              [36m260.75 kB[39m
+[32mstyles-IGTGI5KH.css[39m [2m | [22m[2mstyles[22m              [2m | [22m[36m638.64 kB[39m[2m | [22m               [36m56.32 kB[39m
+[32mmain-I5LXW2O5.js[39m    [2m | [22m[2mmain[22m                [2m | [22m  [36m2.42 kB[39m[2m | [22m                [36m1.17 kB[39m
+[32mchunk-E6YHVSCT.js[39m   [2m | [22m[2m-[22m                   [2m | [22m[36m742 bytes[39m[2m | [22m              [36m742 bytes[39m
+
+[1m [22m                   [2m | [22m[1mInitial total[22m       [2m | [22m  [1m[91m1.84 MB[39m[22m[2m | [22m              [1m318.98 kB[22m
+
+[1mLazy chunk files[22m    [2m | [22m[1mNames[22m               [2m | [22m [1mRaw size[22m[2m | [22m[1mEstimated transfer size[22m
+[32mchunk-6TYH6UKZ.js[39m   [2m | [22m[2m-[22m                   [2m | [22m[36m714.96 kB[39m[2m | [22m              [36m133.60 kB[39m
+[32mchunk-GAESWLWK.js[39m   [2m | [22m[2mlogin[22m               [2m | [22m [36m13.86 kB[39m[2m | [22m                [36m4.32 kB[39m
+[32mchunk-W6TYIOE7.js[39m   [2m | [22m[2musers-component[22m     [2m | [22m  [36m6.21 kB[39m[2m | [22m                [36m2.15 kB[39m
+[32mchunk-GAKUDGXQ.js[39m   [2m | [22m[2mmain-layout[22m         [2m | [22m  [36m6.11 kB[39m[2m | [22m                [36m1.79 kB[39m
+[32mchunk-2IQEFT6Y.js[39m   [2m | [22m[2mprofiles-component[22m  [2m | [22m  [36m5.07 kB[39m[2m | [22m                [36m1.81 kB[39m
+[32mchunk-I4JLBNVI.js[39m   [2m | [22m[2mconfiguration-routes[22m[2m | [22m[36m301 bytes[39m[2m | [22m              [36m301 bytes[39m
+
+
+[35mServer bundles[39m      
+[1mInitial chunk files[22m [2m | [22m[1mNames[22m               [2m | [22m [1mRaw size[22m
+[32mserver.mjs[39m          [2m | [22m[2mserver[22m              [2m | [22m  [36m1.30 MB[39m[2m | [22m                       
+[32mchunk-UU5CBDIO.mjs[39m  [2m | [22m[2m-[22m                   [2m | [22m  [36m1.19 MB[39m[2m | [22m                       
+[32mmain.server.mjs[39m     [2m | [22m[2mmain.server[22m         [2m | [22m[36m451.15 kB[39m[2m | [22m                       
+[32mpolyfills.server.mjs[39m[2m | [22m[2mpolyfills.server[22m    [2m | [22m[36m233.48 kB[39m[2m | [22m                       
+[32mchunk-L2MVFUKD.mjs[39m  [2m | [22m[2m-[22m                   [2m | [22m  [36m1.32 kB[39m[2m | [22m                       
+[32mchunk-BY4SQFS2.mjs[39m  [2m | [22m[2m-[22m                   [2m | [22m  [36m1.10 kB[39m[2m | [22m                       
+
+[1mLazy chunk files[22m    [2m | [22m[1mNames[22m               [2m | [22m [1mRaw size[22m
+[32mchunk-2HFS52BW.mjs[39m  [2m | [22m[2m-[22m                   [2m | [22m[36m714.99 kB[39m[2m | [22m                       
+[32mchunk-4RSFRQGY.mjs[39m  [2m | [22m[2mlogin[22m               [2m | [22m [36m13.90 kB[39m[2m | [22m                       
+[32mchunk-HKQTHSU5.mjs[39m  [2m | [22m[2mxhr2[22m                [2m | [22m [36m12.15 kB[39m[2m | [22m                       
+[32mchunk-FXHY2ZJX.mjs[39m  [2m | [22m[2mxhr2[22m                [2m | [22m [36m12.08 kB[39m[2m | [22m                       
+[32mchunk-GTX2XZZA.mjs[39m  [2m | [22m[2musers-component[22m     [2m | [22m  [36m6.25 kB[39m[2m | [22m                       
+[32mchunk-TWGZIKDV.mjs[39m  [2m | [22m[2mmain-layout[22m         [2m | [22m  [36m6.14 kB[39m[2m | [22m                       
+[32mchunk-32Z675YI.mjs[39m  [2m | [22m[2mprofiles-component[22m  [2m | [22m  [36m5.10 kB[39m[2m | [22m                       
+[32mchunk-4S35SHHC.mjs[39m  [2m | [22m[2mconfiguration-routes[22m[2m | [22m[36m503 bytes[39m[2m | [22m                       
+
+[35mPrerendered 6 static routes.[39m
+Application bundle generation failed. [24.979 seconds] - 2025-11-26T08:51:44.449Z
+
+Ôû▓ [WARNING] bundle initial exceeded maximum budget. Budget 500.00 kB was not met by 1.34 MB with a total of 1.84 MB.
+
+
+X [ERROR] bundle initial exceeded maximum budget. Budget 1.00 MB was not met by 837.22 kB with a total of 1.84 MB.
+
+

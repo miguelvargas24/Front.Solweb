@@ -1,0 +1,63 @@
+.logo {
+    height: 64px;
+    background: rgba(255, 255, 255, 0.1);
+    margin: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.logo:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.logo h1 {
+    color: white;
+    font-size: 18px;
+    margin: 0;
+    white-space: nowrap;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.logo img {
+    height: 32px;
+}
+
+/* Mejorar estilos del menú */
+::ng-deep .ant-menu-dark {
+    background-color: #001529;
+}
+
+::ng-deep .ant-menu-dark .ant-menu-item {
+    margin: 4px 8px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+::ng-deep .ant-menu-dark .ant-menu-submenu-title {
+    margin: 4px 8px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+::ng-deep ul.ant-menu-dark .ant-menu-item-selected,
+::ng-deep ul.ant-menu-dark .ant-menu-item-selected>a,
+::ng-deep ul.ant-menu-dark .ant-menu-item-selected>span>a,
+::ng-deep ul.ant-menu-dark .ant-menu-item-selected>a:hover,
+::ng-deep ul.ant-menu-dark .ant-menu-item-selected>span>a:hover {
+    background-color: #1890ff;
+    color: #fff;
+    font-weight: 500;
+}
+
+::ng-deep .ant-menu-dark .ant-menu-item:hover {
+    background-color: rgba(24, 144, 255, 0.2);
+}
+
+::ng-deep .ant-menu-dark .ant-menu-submenu-title:hover {
+    background-color: rgba(24, 144, 255, 0.2);
+}

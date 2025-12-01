@@ -1,1 +1,23 @@
-<p>header works!</p>
+<div class="header-content">
+    <span class="trigger" nz-icon [nzType]="isCollapsed ? 'menu-unfold' : 'menu-fold'"
+        (click)="toggleCollapsed()"></span>
+
+    <div class="header-right">
+        <!-- Badge de Desarrollo -->
+        <nz-tag nzColor="success" class="env-badge">
+            <span nz-icon nzType="experiment" nzTheme="outline"></span>
+            Desarrollo
+        </nz-tag>
+
+        <!-- Toggle Dark Mode -->
+        <label nz-checkbox [(ngModel)]="isDarkMode" (ngModelChange)="toggleDarkMode()" class="dark-mode-toggle">
+            <span nz-icon [nzType]="isDarkMode ? 'bulb' : 'bulb'" nzTheme="outline"></span>
+        </label>
+
+        <!-- Administrador del Sistema -->
+        <div class="user-profile">
+            <span class="admin-label">{{ currentUser?.profile?.name || 'Administrador del Sistema' }}</span>
+            <nz-avatar nzIcon="user" class="user-avatar"></nz-avatar>
+        </div>
+    </div>
+</div>

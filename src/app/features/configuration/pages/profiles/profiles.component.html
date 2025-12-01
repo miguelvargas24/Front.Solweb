@@ -1,0 +1,81 @@
+<div class="profiles-container">
+    <!-- Título de la página -->
+    <div class="page-title-section">
+        <h1 class="page-title">Perfiles De Usuario</h1>
+        <p class="page-subtitle">Inicio / Configuración / Perfiles</p>
+    </div>
+
+    <div class="table-card">
+        <div class="card-header">
+            <h3 class="card-title">Listado De Perfiles</h3>
+            <button nz-button nzType="primary" nzSize="large" (click)="showModal()" class="btn-create">
+                <span nz-icon nzType="plus"></span>
+                Crear Perfil
+            </button>
+        </div>
+
+        <div class="table-operations">
+            <nz-input-group [nzSuffix]="suffixIconSearch" class="search-input">
+                <input type="text" nz-input placeholder="Buscar perfiles..." />
+            </nz-input-group>
+            <ng-template #suffixIconSearch>
+                <span nz-icon nzType="search"></span>
+            </ng-template>
+        </div>
+
+        <nz-table #basicTable [nzData]="profiles" [nzLoading]="loading" class="custom-table" nzBordered [nzShowTotal]="totalTemplate">
+            <thead>
+                <tr>
+                    <th nzWidth="200px">Nombre</th>
+                    <th>Descripción</th>
+                    <th nzWidth="180px">Fecha de Creación</th>
+                    <th nzWidth="220px">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let data of basicTable.data">
+                    <td><strong>{{ data.name }}</strong></td>
+                    <td>{{ data.description }}</td>
+                    <td class="text-muted">-</td>
+                    <td>
+                        <button nz-button nzSize="small" class="action-btn btn-view">
+                            <span nz-icon nzType="eye" nzTheme="outline"></span>
+                            Ver
+                        </button>
+                        <button nz-button nzType="primary" nzSize="small" class="action-btn">
+                            <span nz-icon nzType="edit" nzTheme="outline"></span>
+                            Editar
+                        </button>
+                        <button nz-button nzDanger nzSize="small" (click)="deleteProfile(data.idProfile)" class="action-btn">
+                            <span nz-icon nzType="delete" nzTheme="outline"></span>
+                            Eliminar
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </nz-table>
+        <ng-template #totalTemplate let-total>
+            <span class="total-text">Total {{ total }} perfiles</span>
+        </ng-template>
+    </div>
+</div>
+
+<nz-modal [(nzVisible)]="isVisible" nzTitle="Crear Perfil" (nzOnCancel)="handleCancel()" (nzOnOk)="handleOk()"
+    [nzOkLoading]="isConfirmLoading">
+    <ng-container *nzModalContent>
+        <form nz-form>
+            <nz-form-item>
+                <nz-form-label [nzSm]="6" [nzXs]="24" nzRequired>Nombre</nz-form-label>
+                <nz-form-control [nzSm]="14" [nzXs]="24">
+                    <input nz-input [(ngModel)]="newProfile.name" name="name" />
+                </nz-form-control>
+            </nz-form-item>
+            <nz-form-item>
+                <nz-form-label [nzSm]="6" [nzXs]="24">Descripción</nz-form-label>
+                <nz-form-control [nzSm]="14" [nzXs]="24">
+                    <textarea nz-input [(ngModel)]="newProfile.description" name="description" rows="3"></textarea>
+                </nz-form-control>
+            </nz-form-item>
+        </form>
+    </ng-container>
+</nz-modal>
