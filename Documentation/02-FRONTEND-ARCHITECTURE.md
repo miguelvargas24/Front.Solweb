@@ -1,6 +1,6 @@
 # Arquitectura del Frontend - Sistema de Donaciones
 
-## Fecha: 18 de Noviembre, 2025
+**Última actualización:** 3 de Diciembre, 2025
 
 ---
 

@@ -1,0 +1,90 @@
+.inventario-container {
+  padding: 0;
+  background-color: #f5f5f5;
+  min-height: 100%;
+}
+
+.page-title-section {
+  background-color: #ffffff;
+  padding: 20px 24px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.page-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: #262626;
+  margin: 0 0 8px 0;
+}
+
+.page-subtitle {
+  font-size: 14px;
+  font-weight: 400;
+  color: #8c8c8c;
+  margin: 0;
+}
+
+.table-card {
+  background-color: #ffffff;
+  margin: 24px;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.card-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #262626;
+  margin: 0;
+}
+
+.btn-refresh {
+  height: 40px;
+  padding: 0 24px;
+  border-radius: 4px;
+}
+
+.filters-section {
+  padding: 20px 24px;
+  background-color: #fafafa;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.filter-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.filter-select {
+  flex: 0 0 300px;
+}
+
+.filter-input {
+  flex: 1;
+}
+
+.btn-clear {
+  height: 40px;
+  padding: 0 24px;
+}
+
+::ng-deep .custom-table .ant-table-thead > tr > th {
+  background-color: #fafafa;
+  color: #262626;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+::ng-deep .custom-table .ant-table-tbody > tr:hover > td {
+  background-color: #f5f5f5;
+}

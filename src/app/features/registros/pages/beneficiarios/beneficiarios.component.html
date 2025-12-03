@@ -1,0 +1,125 @@
+<div class="beneficiarios-container">
+  <div class="page-title-section">
+    <h1 class="page-title">Gestión De Beneficiarios</h1>
+    <p class="page-subtitle">Inicio / Registros / Beneficiarios</p>
+  </div>
+
+  <div class="table-card">
+    <div class="card-header">
+      <h3 class="card-title">Lista De Beneficiarios</h3>
+      <button nz-button nzType="primary" nzSize="large" (click)="showModal()" class="btn-create">
+        <span nz-icon nzType="plus"></span>
+        Crear Beneficiario
+      </button>
+    </div>
+
+    <nz-table #basicTable [nzData]="beneficiaries" [nzLoading]="loading" class="custom-table" nzBordered>
+      <thead>
+        <tr>
+          <th>Tipo</th>
+          <th>Documento</th>
+          <th>Nombre</th>
+          <th>Teléfono</th>
+          <th>Email</th>
+          <th nzWidth="150px">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let beneficiary of basicTable.data">
+          <td>
+            <nz-tag [nzColor]="beneficiary.type === 'PERSONA_NATURAL' ? 'blue' : 'green'">
+              {{ beneficiary.type === 'PERSONA_NATURAL' ? 'Persona Natural' : 'Asociación' }}
+            </nz-tag>
+          </td>
+          <td>{{ beneficiary.documentNumber }}</td>
+          <td>{{ beneficiary.name }}</td>
+          <td>{{ beneficiary.phone || '-' }}</td>
+          <td class="email-cell">{{ beneficiary.email || '-' }}</td>
+          <td>
+            <button nz-button nzType="primary" nzSize="small" (click)="showEditModal(beneficiary)" class="action-btn">
+              <span nz-icon nzType="edit"></span>
+              Editar
+            </button>
+            <button nz-button nzDanger nzSize="small" (click)="deleteBeneficiary(beneficiary.idBeneficiary!)" class="action-btn">
+              <span nz-icon nzType="delete"></span>
+              Eliminar
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </div>
+</div>
+
+<!-- Modal -->
+<nz-modal
+  [(nzVisible)]="isModalVisible"
+  [nzTitle]="isEditMode ? 'Editar Beneficiario' : 'Crear Beneficiario'"
+  (nzOnCancel)="handleCancel()"
+  (nzOnOk)="handleOk()"
+  nzOkText="Guardar"
+  nzCancelText="Cancelar">
+  
+  <ng-container *nzModalContent>
+    <form nz-form>
+      <nz-form-item>
+        <nz-form-label nzRequired>Tipo</nz-form-label>
+        <nz-form-control>
+          <nz-select [(ngModel)]="currentBeneficiary.type" name="type">
+            <nz-option nzValue="PERSONA_NATURAL" nzLabel="Persona Natural"></nz-option>
+            <nz-option nzValue="ASOCIACION" nzLabel="Asociación"></nz-option>
+          </nz-select>
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label nzRequired>Documento (DNI/RUC)</nz-form-label>
+        <nz-form-control>
+          <input nz-input [(ngModel)]="currentBeneficiary.documentNumber" name="documentNumber" placeholder="12345678" />
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label nzRequired>Nombre</nz-form-label>
+        <nz-form-control>
+          <input nz-input [(ngModel)]="currentBeneficiary.name" name="name" placeholder="María García" />
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label>Dirección</nz-form-label>
+        <nz-form-control>
+          <input nz-input [(ngModel)]="currentBeneficiary.address" name="address" placeholder="Jr. Los Olivos 456" />
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label>Teléfono</nz-form-label>
+        <nz-form-control>
+          <input nz-input [(ngModel)]="currentBeneficiary.phone" name="phone" placeholder="912345678" />
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label>Email</nz-form-label>
+        <nz-form-control>
+          <input nz-input [(ngModel)]="currentBeneficiary.email" name="email" type="email" placeholder="maria@email.com" />
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item *ngIf="currentBeneficiary.type === 'ASOCIACION'">
+        <nz-form-label>Representante</nz-form-label>
+        <nz-form-control>
+          <input nz-input [(ngModel)]="currentBeneficiary.representativeName" name="representativeName" placeholder="Nombre del representante" />
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label>Descripción</nz-form-label>
+        <nz-form-control>
+          <textarea nz-input [(ngModel)]="currentBeneficiary.description" name="description" rows="3" placeholder="Madre soltera con 3 hijos..."></textarea>
+        </nz-form-control>
+      </nz-form-item>
+    </form>
+  </ng-container>
+</nz-modal>

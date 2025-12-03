@@ -1,0 +1,98 @@
+<div class="alimentos-container">
+  <div class="page-title-section">
+    <h1 class="page-title">Catálogo De Alimentos</h1>
+    <p class="page-subtitle">Inicio / Registros / Alimentos</p>
+  </div>
+
+  <div class="table-card">
+    <div class="card-header">
+      <h3 class="card-title">Lista De Alimentos</h3>
+      <button nz-button nzType="primary" nzSize="large" (click)="showModal()" class="btn-create">
+        <span nz-icon nzType="plus"></span>
+        Crear Alimento
+      </button>
+    </div>
+
+    <nz-table #basicTable [nzData]="foodItems" [nzLoading]="loading" class="custom-table" nzBordered>
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Categoría</th>
+          <th>Unidad de Medida</th>
+          <th>Descripción</th>
+          <th nzWidth="150px">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of basicTable.data">
+          <td><strong>{{ item.name }}</strong></td>
+          <td>
+            <nz-tag nzColor="blue">{{ item.category }}</nz-tag>
+          </td>
+          <td>
+            <nz-tag nzColor="green">{{ item.unitOfMeasure }}</nz-tag>
+          </td>
+          <td>{{ item.description || '-' }}</td>
+          <td>
+            <button nz-button nzType="primary" nzSize="small" (click)="showEditModal(item)" class="action-btn">
+              <span nz-icon nzType="edit"></span>
+              Editar
+            </button>
+            <button nz-button nzDanger nzSize="small" (click)="deleteFoodItem(item.idFoodItem!)" class="action-btn">
+              <span nz-icon nzType="delete"></span>
+              Eliminar
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </div>
+</div>
+
+<!-- Modal -->
+<nz-modal
+  [(nzVisible)]="isModalVisible"
+  [nzTitle]="isEditMode ? 'Editar Alimento' : 'Crear Alimento'"
+  (nzOnCancel)="handleCancel()"
+  (nzOnOk)="handleOk()"
+  nzOkText="Guardar"
+  nzCancelText="Cancelar">
+  
+  <ng-container *nzModalContent>
+    <form nz-form>
+      <nz-form-item>
+        <nz-form-label nzRequired>Nombre</nz-form-label>
+        <nz-form-control>
+          <input nz-input [(ngModel)]="currentFoodItem.name" name="name" placeholder="Arroz" />
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label nzRequired>Categoría</nz-form-label>
+        <nz-form-control>
+          <nz-select [(ngModel)]="currentFoodItem.category" name="category">
+            <nz-option *ngFor="let cat of categories" [nzValue]="cat" [nzLabel]="cat"></nz-option>
+          </nz-select>
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label nzRequired>Unidad de Medida</nz-form-label>
+        <nz-form-control>
+          <nz-select [(ngModel)]="currentFoodItem.unitOfMeasure" name="unitOfMeasure">
+            <nz-option nzValue="KG" nzLabel="Kilogramo (KG)"></nz-option>
+            <nz-option nzValue="LT" nzLabel="Litro (LT)"></nz-option>
+            <nz-option nzValue="UN" nzLabel="Unidad (UN)"></nz-option>
+          </nz-select>
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label>Descripción</nz-form-label>
+        <nz-form-control>
+          <textarea nz-input [(ngModel)]="currentFoodItem.description" name="description" rows="3" placeholder="Arroz pilado superior..."></textarea>
+        </nz-form-control>
+      </nz-form-item>
+    </form>
+  </ng-container>
+</nz-modal>

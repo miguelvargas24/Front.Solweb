@@ -4,17 +4,57 @@
 </div>
 <ul nz-menu nzTheme="dark" nzMode="inline" [nzInlineCollapsed]="isCollapsed">
 
+    <!-- Dashboard -->
+    <li *ngIf="canAccessDashboard()" nz-menu-item nzMatchRouter>
+        <span nz-icon nzType="dashboard" nzTheme="outline"></span>
+        <span>Dashboard</span>
+        <a routerLink="/dashboard"></a>
+    </li>
 
-    <li nz-submenu nzTitle="Configuración" nzIcon="setting">
+    <!-- Seguridad (solo para Administrador) -->
+    <li *ngIf="canAccessSeguridad()" nz-submenu nzTitle="Seguridad" nzIcon="lock">
         <ul>
-            <li nz-menu-item nzMatchRouter>
+            <li *ngIf="canAccessUsuarios()" nz-menu-item nzMatchRouter>
                 <a routerLink="/dashboard/configuration/users">Usuarios</a>
             </li>
-            <li nz-menu-item nzMatchRouter>
+            <li *ngIf="canAccessPerfiles()" nz-menu-item nzMatchRouter>
                 <a routerLink="/dashboard/configuration/profiles">Perfiles</a>
             </li>
         </ul>
     </li>
 
+    <!-- Registros (Administrador y Sub Administrador) -->
+    <li *ngIf="canAccessRegistros()" nz-submenu nzTitle="Registros" nzIcon="form">
+        <ul>
+            <li *ngIf="canAccessDonantes()" nz-menu-item nzMatchRouter>
+                <a routerLink="/dashboard/registros/donantes">Donantes</a>
+            </li>
+            <li *ngIf="canAccessBeneficiarios()" nz-menu-item nzMatchRouter>
+                <a routerLink="/dashboard/registros/beneficiarios">Beneficiarios</a>
+            </li>
+            <li *ngIf="canAccessAlimentos()" nz-menu-item nzMatchRouter>
+                <a routerLink="/dashboard/registros/alimentos">Alimentos</a>
+            </li>
+        </ul>
+    </li>
+
+    <!-- Operaciones (todos los perfiles) -->
+    <li *ngIf="canAccessOperaciones()" nz-submenu nzTitle="Operaciones" nzIcon="interaction">
+        <ul>
+            <li *ngIf="canAccessDonaciones()" nz-menu-item nzMatchRouter>
+                <a routerLink="/dashboard/operaciones/donaciones">Recepción (Donaciones)</a>
+            </li>
+            <li *ngIf="canAccessDistribuciones()" nz-menu-item nzMatchRouter>
+                <a routerLink="/dashboard/operaciones/distribuciones">Distribución (Entregas)</a>
+            </li>
+        </ul>
+    </li>
+
+    <!-- Inventario (todos los perfiles) -->
+    <li *ngIf="canAccessInventario()" nz-menu-item nzMatchRouter>
+        <span nz-icon nzType="inbox" nzTheme="outline"></span>
+        <span>Inventario</span>
+        <a routerLink="/dashboard/inventario"></a>
+    </li>
 
 </ul>

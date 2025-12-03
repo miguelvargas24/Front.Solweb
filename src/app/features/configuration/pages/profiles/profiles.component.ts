@@ -1,5 +1,5 @@
-import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
-// Componente de Perfiles
+import { Component, OnInit, inject } from '@angular/core';
+// Componente de Perfiles - SOLO LECTURA
 import { SharedModule } from '../../../../shared/shared-module';
 import { ProfileService, Profile } from '../../../../core/services/profile.service';
 
@@ -12,56 +12,26 @@ import { ProfileService, Profile } from '../../../../core/services/profile.servi
 })
 export class ProfilesComponent implements OnInit {
     private profileService = inject(ProfileService);
-    private cdr = inject(ChangeDetectorRef);
 
     profiles: Profile[] = [];
     loading = true;
 
-    // Modal variables
+    // Modal variables para vista de detalles
     isVisible = false;
-    isConfirmLoading = false;
-
-    // Form model
-    newProfile: Profile = {
-        idProfile: 0,
-        name: '',
-        description: ''
-    };
+    selectedProfile: Profile | null = null;
 
     ngOnInit(): void {
         this.loadData();
     }
 
-    showModal(): void {
+    showViewModal(profile: Profile): void {
+        this.selectedProfile = { ...profile };
         this.isVisible = true;
-    }
-
-    handleOk(): void {
-        this.isConfirmLoading = true;
-        this.profileService.createProfile(this.newProfile).subscribe({
-            next: () => {
-                this.isVisible = false;
-                this.isConfirmLoading = false;
-                this.loadData();
-                // Reset form
-                this.newProfile = { idProfile: 0, name: '', description: '' };
-            },
-            error: () => {
-                this.isConfirmLoading = false;
-            }
-        });
     }
 
     handleCancel(): void {
         this.isVisible = false;
-    }
-
-    deleteProfile(id: number): void {
-        this.profileService.deleteProfile(id).subscribe({
-            next: () => {
-                this.loadData();
-            }
-        });
+        this.selectedProfile = null;
     }
 
     loadData(): void {
@@ -70,7 +40,6 @@ export class ProfilesComponent implements OnInit {
             next: (data) => {
                 this.profiles = data;
                 this.loading = false;
-                this.cdr.detectChanges();
             },
             error: () => {
                 this.loading = false;

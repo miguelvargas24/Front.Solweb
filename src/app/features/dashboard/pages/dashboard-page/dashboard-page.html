@@ -1,1 +1,125 @@
-<p>dashboard-page works!</p>
+<div class="dashboard-container">
+    <!-- Header con botón de actualizar -->
+    <div class="dashboard-header">
+        <h2>Panel de Control - Banco de Alimentos</h2>
+        <button nz-button nzType="primary" (click)="refreshData()" [nzLoading]="loading">
+            <span nz-icon nzType="reload"></span>
+            Actualizar Datos
+        </button>
+    </div>
+
+    <!-- Mensaje inicial -->
+    <nz-card *ngIf="!loading && stats.totalDonations === 0 && stats.totalDistributions === 0" class="welcome-card">
+        <div class="welcome-content">
+            <span nz-icon nzType="info-circle" nzTheme="outline" style="font-size: 48px; color: #1890ff;"></span>
+            <h3>Bienvenido al Panel de Control</h3>
+            <p>Presiona el botón "Actualizar Datos" para cargar las estadísticas del sistema.</p>
+        </div>
+    </nz-card>
+
+    <!-- Spinner de carga -->
+    <div *ngIf="loading" class="loading-container">
+        <nz-spin nzSimple [nzSize]="'large'"></nz-spin>
+        <p>Cargando estadísticas...</p>
+    </div>
+
+    <!-- Tarjetas de estadísticas -->
+    <div *ngIf="!loading && (stats.totalDonations > 0 || stats.totalDistributions > 0)" nz-row [nzGutter]="[16, 16]">
+        <!-- Donaciones -->
+        <div nz-col [nzXs]="24" [nzSm]="12" [nzMd]="8" [nzLg]="8">
+            <nz-card class="stat-card donation-card">
+                <div class="stat-content">
+                    <div class="stat-icon">
+                        <span nz-icon nzType="gift" nzTheme="outline"></span>
+                    </div>
+                    <div class="stat-info">
+                        <p class="stat-title">Total Donaciones</p>
+                        <nz-statistic [nzValue]="stats.totalDonations" [nzValueStyle]="{ color: '#52c41a' }">
+                        </nz-statistic>
+                    </div>
+                </div>
+            </nz-card>
+        </div>
+
+        <!-- Distribuciones -->
+        <div nz-col [nzXs]="24" [nzSm]="12" [nzMd]="8" [nzLg]="8">
+            <nz-card class="stat-card distribution-card">
+                <div class="stat-content">
+                    <div class="stat-icon">
+                        <span nz-icon nzType="shopping" nzTheme="outline"></span>
+                    </div>
+                    <div class="stat-info">
+                        <p class="stat-title">Total Distribuciones</p>
+                        <nz-statistic [nzValue]="stats.totalDistributions" [nzValueStyle]="{ color: '#1890ff' }">
+                        </nz-statistic>
+                    </div>
+                </div>
+            </nz-card>
+        </div>
+
+        <!-- Inventario -->
+        <div nz-col [nzXs]="24" [nzSm]="12" [nzMd]="8" [nzLg]="8">
+            <nz-card class="stat-card inventory-card">
+                <div class="stat-content">
+                    <div class="stat-icon">
+                        <span nz-icon nzType="database" nzTheme="outline"></span>
+                    </div>
+                    <div class="stat-info">
+                        <p class="stat-title">Items en Inventario</p>
+                        <nz-statistic [nzValue]="stats.totalInventoryItems" [nzValueStyle]="{ color: '#722ed1' }">
+                        </nz-statistic>
+                    </div>
+                </div>
+            </nz-card>
+        </div>
+
+        <!-- Donantes -->
+        <div nz-col [nzXs]="24" [nzSm]="12" [nzMd]="8" [nzLg]="8">
+            <nz-card class="stat-card donor-card">
+                <div class="stat-content">
+                    <div class="stat-icon">
+                        <span nz-icon nzType="team" nzTheme="outline"></span>
+                    </div>
+                    <div class="stat-info">
+                        <p class="stat-title">Total Donantes</p>
+                        <nz-statistic [nzValue]="stats.totalDonors" [nzValueStyle]="{ color: '#fa8c16' }">
+                        </nz-statistic>
+                    </div>
+                </div>
+            </nz-card>
+        </div>
+
+        <!-- Beneficiarios -->
+        <div nz-col [nzXs]="24" [nzSm]="12" [nzMd]="8" [nzLg]="8">
+            <nz-card class="stat-card beneficiary-card">
+                <div class="stat-content">
+                    <div class="stat-icon">
+                        <span nz-icon nzType="heart" nzTheme="outline"></span>
+                    </div>
+                    <div class="stat-info">
+                        <p class="stat-title">Total Beneficiarios</p>
+                        <nz-statistic [nzValue]="stats.totalBeneficiaries" [nzValueStyle]="{ color: '#eb2f96' }">
+                        </nz-statistic>
+                    </div>
+                </div>
+            </nz-card>
+        </div>
+
+        <!-- Stock Bajo -->
+        <div nz-col [nzXs]="24" [nzSm]="12" [nzMd]="8" [nzLg]="8">
+            <nz-card class="stat-card lowstock-card">
+                <div class="stat-content">
+                    <div class="stat-icon">
+                        <span nz-icon nzType="warning" nzTheme="outline"></span>
+                    </div>
+                    <div class="stat-info">
+                        <p class="stat-title">Items con Stock Bajo</p>
+                        <nz-statistic [nzValue]="stats.lowStockItems"
+                            [nzValueStyle]="{ color: stats.lowStockItems > 0 ? '#ff4d4f' : '#52c41a' }">
+                        </nz-statistic>
+                    </div>
+                </div>
+            </nz-card>
+        </div>
+    </div>
+</div>

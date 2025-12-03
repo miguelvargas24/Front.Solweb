@@ -1,5 +1,4 @@
-import { Component, inject, PLATFORM_ID } from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
+import { Component, inject } from '@angular/core';
 import { FormControl, FormGroup, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { SharedModule } from '../../../../shared/shared-module';
@@ -17,7 +16,6 @@ export class Login {
   private router = inject(Router);
   private message = inject(NzMessageService);
   private authService = inject(AuthService);
-  private platformId = inject(PLATFORM_ID);
 
   validateForm: FormGroup<{
     email: FormControl<string>;
@@ -37,25 +35,25 @@ export class Login {
       this.loading = true;
       const { email, password } = this.validateForm.value;
 
-      // Llamada real al backend
+      // Llamada real al backend - AuthService ahora maneja el almacenamiento
       this.authService.login({ email: email!, password: password! }).subscribe({
         next: (user) => {
           this.loading = false;
-          
-          // Guardar usuario en localStorage solo en el navegador
-          if (isPlatformBrowser(this.platformId)) {
-            localStorage.setItem('currentUser', JSON.stringify(user));
-          }
-          
           this.message.success(`¡Bienvenido ${user.name}!`);
-          console.log('Usuario logueado:', user);
-          
-          // Redirigir al dashboard
-          this.router.navigate(['/dashboard/configuration/users']);
+
+          // Redirigir según el perfil del usuario
+          const profileName = user.profile?.name;
+
+          if (profileName === 'Trabajador') {
+            // Trabajador va directo a operaciones/donaciones
+            this.router.navigate(['/dashboard/operaciones/donaciones']);
+          } else {
+            // Admin y Sub Admin van al dashboard
+            this.router.navigate(['/dashboard']);
+          }
         },
         error: (err: any) => {
           this.loading = false;
-          console.error('Login error:', err);
           this.message.error('Credenciales incorrectas o error de conexión');
         }
       });
