@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NzTableModule } from 'ng-zorro-antd/table';
@@ -37,7 +37,8 @@ import { Inventory } from '../../../../core/models/inventory';
     NzDatePickerModule
   ],
   templateUrl: './distribuciones.component.html',
-  styleUrls: ['./distribuciones.component.css']
+  styleUrls: ['./distribuciones.component.css'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class DistribucionesComponent implements OnInit {
   distributions: Distribution[] = [];
@@ -56,7 +57,8 @@ export class DistribucionesComponent implements OnInit {
     private beneficiaryService: BeneficiaryService,
     private foodItemService: FoodItemService,
     private inventoryService: InventoryService,
-    private message: NzMessageService
+    private message: NzMessageService,
+    private cdr: ChangeDetectorRef
   ) { }
 
   ngOnInit(): void {
@@ -72,11 +74,13 @@ export class DistribucionesComponent implements OnInit {
       next: (data: any) => {
         this.distributions = Array.isArray(data) ? data : (data?.content || []);
         this.loading = false;
+        this.cdr.markForCheck();
       },
       error: () => {
         this.message.error('Error al cargar distribuciones');
         this.distributions = [];
         this.loading = false;
+        this.cdr.markForCheck();
       }
     });
   }
@@ -85,8 +89,12 @@ export class DistribucionesComponent implements OnInit {
     this.beneficiaryService.getAll().subscribe({
       next: (data: any) => {
         this.beneficiaries = Array.isArray(data) ? data : (data?.content || []);
+        this.cdr.markForCheck();
       },
-      error: () => this.message.error('Error al cargar beneficiarios')
+      error: () => {
+        this.message.error('Error al cargar beneficiarios');
+        this.cdr.markForCheck();
+      }
     });
   }
 
@@ -94,8 +102,12 @@ export class DistribucionesComponent implements OnInit {
     this.foodItemService.getAll().subscribe({
       next: (data: any) => {
         this.foodItems = Array.isArray(data) ? data : (data?.content || []);
+        this.cdr.markForCheck();
       },
-      error: () => this.message.error('Error al cargar alimentos')
+      error: () => {
+        this.message.error('Error al cargar alimentos');
+        this.cdr.markForCheck();
+      }
     });
   }
 
@@ -103,8 +115,12 @@ export class DistribucionesComponent implements OnInit {
     this.inventoryService.getActive().subscribe({
       next: (data: any) => {
         this.inventory = Array.isArray(data) ? data : (data?.content || []);
+        this.cdr.markForCheck();
       },
-      error: () => this.message.error('Error al cargar inventario')
+      error: () => {
+        this.message.error('Error al cargar inventario');
+        this.cdr.markForCheck();
+      }
     });
   }
 
@@ -117,12 +133,14 @@ export class DistribucionesComponent implements OnInit {
       this.availableBatches = [];
     }
     this.currentDetail.batchNumber = '';
+    this.cdr.markForCheck();
   }
 
   showModal(): void {
     this.currentDistribution = this.getEmptyDistribution();
     this.details = [];
     this.isModalVisible = true;
+    this.cdr.markForCheck();
   }
 
   addDetail(): void {
@@ -143,10 +161,12 @@ export class DistribucionesComponent implements OnInit {
     this.details.push({ ...this.currentDetail });
     this.currentDetail = this.getEmptyDetail();
     this.availableBatches = [];
+    this.cdr.markForCheck();
   }
 
   removeDetail(index: number): void {
     this.details.splice(index, 1);
+    this.cdr.markForCheck();
   }
 
   handleOk(): void {
@@ -167,12 +187,16 @@ export class DistribucionesComponent implements OnInit {
         this.loadDistributions();
         this.loadInventory();
       },
-      error: () => this.message.error('Error al registrar distribución')
+      error: () => {
+        this.message.error('Error al registrar distribución');
+        this.cdr.markForCheck();
+      }
     });
   }
 
   handleCancel(): void {
     this.isModalVisible = false;
+    this.cdr.markForCheck();
   }
 
   deleteDistribution(id: number): void {
@@ -181,7 +205,10 @@ export class DistribucionesComponent implements OnInit {
         this.message.success('Distribución eliminada correctamente');
         this.loadDistributions();
       },
-      error: () => this.message.error('Error al eliminar distribución')
+      error: () => {
+        this.message.error('Error al eliminar distribución');
+        this.cdr.markForCheck();
+      }
     });
   }
 
@@ -227,5 +254,17 @@ export class DistribucionesComponent implements OnInit {
       quantity: 0,
       batchNumber: ''
     };
+  }
+
+  trackByDistributionId(index: number, distribution: Distribution): number {
+    return distribution.idDistribution || index;
+  }
+
+  trackByDetailIndex(index: number): number {
+    return index;
+  }
+
+  trackByBatchNumber(index: number, item: Inventory): string {
+    return item.batchNumber || index.toString();
   }
 }

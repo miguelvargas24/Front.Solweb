@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NzTableModule } from 'ng-zorro-antd/table';
@@ -27,7 +27,8 @@ import { FoodItem } from '../../../../core/models/food-item';
     NzTagModule
   ],
   templateUrl: './inventario.component.html',
-  styleUrls: ['./inventario.component.css']
+  styleUrls: ['./inventario.component.css'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class InventarioComponent implements OnInit {
   inventory: Inventory[] = [];
@@ -40,7 +41,8 @@ export class InventarioComponent implements OnInit {
   constructor(
     private inventoryService: InventoryService,
     private foodItemService: FoodItemService,
-    private message: NzMessageService
+    private message: NzMessageService,
+    private cdr: ChangeDetectorRef
   ) { }
 
   ngOnInit(): void {
@@ -57,12 +59,14 @@ export class InventarioComponent implements OnInit {
         this.inventory = inventoryData;
         this.filteredInventory = inventoryData;
         this.loading = false;
+        this.cdr.markForCheck();
       },
       error: () => {
         this.message.error('Error al cargar inventario');
         this.inventory = [];
         this.filteredInventory = [];
         this.loading = false;
+        this.cdr.markForCheck();
       }
     });
   }
@@ -71,8 +75,12 @@ export class InventarioComponent implements OnInit {
     this.foodItemService.getAll().subscribe({
       next: (data: any) => {
         this.foodItems = Array.isArray(data) ? data : (data?.content || []);
+        this.cdr.markForCheck();
       },
-      error: () => this.message.error('Error al cargar alimentos')
+      error: () => {
+        this.message.error('Error al cargar alimentos');
+        this.cdr.markForCheck();
+      }
     });
   }
 
@@ -86,12 +94,14 @@ export class InventarioComponent implements OnInit {
 
       return matchesFoodItem && matchesSearch;
     });
+    this.cdr.markForCheck();
   }
 
   clearFilters(): void {
     this.selectedFoodItem = null;
     this.searchText = '';
     this.filteredInventory = this.inventory;
+    this.cdr.markForCheck();
   }
 
   getFoodName(item: Inventory): string {
@@ -129,5 +139,9 @@ export class InventarioComponent implements OnInit {
     } else {
       return { color: 'green', text: `${daysUntilExpiration} días` };
     }
+  }
+
+  trackByInventoryId(index: number, item: Inventory): number {
+    return item.idInventory || index;
   }
 }

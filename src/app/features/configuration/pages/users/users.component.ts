@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
 // Componente de Usuarios
 import { SharedModule } from '../../../../shared/shared-module';
 import { UserService } from '../../../../core/services/user.service';
@@ -10,11 +10,13 @@ import { User } from '../../../../core/models/user';
     standalone: true,
     imports: [SharedModule],
     templateUrl: './users.component.html',
-    styleUrl: './users.component.css'
+    styleUrl: './users.component.css',
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class UsersComponent implements OnInit {
     private userService = inject(UserService);
     private profileService = inject(ProfileService);
+    private cdr = inject(ChangeDetectorRef);
 
     users: User[] = [];
     profiles: Profile[] = [];
@@ -54,9 +56,11 @@ export class UsersComponent implements OnInit {
                 this.users = data.content;
                 this.total = data.totalElements;
                 this.loading = false;
+                this.cdr.markForCheck();
             },
             error: () => {
                 this.loading = false;
+                this.cdr.markForCheck();
             }
         });
     }
@@ -65,9 +69,11 @@ export class UsersComponent implements OnInit {
         this.profileService.getAllProfiles().subscribe({
             next: (data) => {
                 this.profiles = data;
+                this.cdr.markForCheck();
             },
             error: (err) => {
                 console.error('Error al cargar perfiles:', err);
+                this.cdr.markForCheck();
             }
         });
     }
@@ -141,9 +147,11 @@ export class UsersComponent implements OnInit {
                     this.isVisible = false;
                     this.isConfirmLoading = false;
                     this.resetForm();
+                    this.cdr.markForCheck();
                 },
                 error: () => {
                     this.isConfirmLoading = false;
+                    this.cdr.markForCheck();
                 }
             });
         } else {
@@ -154,9 +162,11 @@ export class UsersComponent implements OnInit {
                     this.resetForm();
                     // Solo recargar si estamos en la última página
                     this.loadData();
+                    this.cdr.markForCheck();
                 },
                 error: () => {
                     this.isConfirmLoading = false;
+                    this.cdr.markForCheck();
                 }
             });
         }
@@ -191,10 +201,17 @@ export class UsersComponent implements OnInit {
                 // Remover del array sin recargar toda la página
                 this.users = this.users.filter(u => u.idUser !== id);
                 this.total = this.total - 1;
+                this.cdr.markForCheck();
             },
             error: (err) => {
                 console.error('Error deleting user:', err);
+                this.cdr.markForCheck();
             }
         });
+    }
+
+    // TrackBy function para optimizar rendimiento de la tabla
+    trackByUserId(index: number, user: User): number {
+        return user.idUser;
     }
 }

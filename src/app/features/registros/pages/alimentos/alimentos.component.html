@@ -1,4 +1,4 @@
-<div class="alimentos-container">
+<div class="alimentos-container" ngSkipHydration>
   <div class="page-title-section">
     <h1 class="page-title">Catálogo De Alimentos</h1>
     <p class="page-subtitle">Inicio / Registros / Alimentos</p>
@@ -24,7 +24,7 @@
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let item of basicTable.data">
+        <tr *ngFor="let item of basicTable.data; trackBy: trackByFoodItemId">
           <td><strong>{{ item.name }}</strong></td>
           <td>
             <nz-tag nzColor="blue">{{ item.category }}</nz-tag>

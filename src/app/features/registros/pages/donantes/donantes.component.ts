@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NzTableModule } from 'ng-zorro-antd/table';
@@ -25,7 +25,8 @@ import { Donor } from '../../../../core/models/donor';
     NzIconModule
   ],
   templateUrl: './donantes.component.html',
-  styleUrls: ['./donantes.component.css']
+  styleUrls: ['./donantes.component.css'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class DonantesComponent implements OnInit {
   donors: Donor[] = [];
@@ -36,7 +37,8 @@ export class DonantesComponent implements OnInit {
 
   constructor(
     private donorService: DonorService,
-    private message: NzMessageService
+    private message: NzMessageService,
+    private cdr: ChangeDetectorRef
   ) { }
 
   ngOnInit(): void {
@@ -49,11 +51,13 @@ export class DonantesComponent implements OnInit {
       next: (data: any) => {
         this.donors = Array.isArray(data) ? data : (data?.content || []);
         this.loading = false;
+        this.cdr.markForCheck();
       },
       error: () => {
         this.message.error('Error al cargar donantes');
         this.donors = [];
         this.loading = false;
+        this.cdr.markForCheck();
       }
     });
   }
@@ -78,7 +82,10 @@ export class DonantesComponent implements OnInit {
           this.isModalVisible = false;
           this.loadDonors();
         },
-        error: () => this.message.error('Error al actualizar donante')
+        error: () => {
+          this.message.error('Error al actualizar donante');
+          this.cdr.markForCheck();
+        }
       });
     } else {
       this.donorService.create(this.currentDonor).subscribe({
@@ -87,7 +94,10 @@ export class DonantesComponent implements OnInit {
           this.isModalVisible = false;
           this.loadDonors();
         },
-        error: () => this.message.error('Error al crear donante')
+        error: () => {
+          this.message.error('Error al crear donante');
+          this.cdr.markForCheck();
+        }
       });
     }
   }
@@ -102,8 +112,15 @@ export class DonantesComponent implements OnInit {
         this.message.success('Donante eliminado correctamente');
         this.loadDonors();
       },
-      error: () => this.message.error('Error al eliminar donante')
+      error: () => {
+        this.message.error('Error al eliminar donante');
+        this.cdr.markForCheck();
+      }
     });
+  }
+
+  trackByDonorId(index: number, donor: Donor): number {
+    return donor.idDonor || index;
   }
 
   private getEmptyDonor(): Donor {

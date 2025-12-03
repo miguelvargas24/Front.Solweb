@@ -1,4 +1,4 @@
-<div class="donaciones-container">
+<div class="donaciones-container" ngSkipHydration>
   <div class="page-title-section">
     <h1 class="page-title">Gestión De Donaciones</h1>
     <p class="page-subtitle">Inicio / Operaciones / Donaciones</p>
@@ -25,7 +25,7 @@
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let donation of basicTable.data">
+        <tr *ngFor="let donation of basicTable.data; trackBy: trackByDonationId">
           <td><strong>{{ donation.donationCode || '-' }}</strong></td>
           <td>{{ donation.donationDate | date:'dd/MM/yyyy' }}</td>
           <td>{{ getDonorName(donation) }}</td>
@@ -140,7 +140,7 @@
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let detail of detailsTable.data; let i = index">
+            <tr *ngFor="let detail of detailsTable.data; let i = index; trackBy: trackByDetailIndex">
               <td>{{ getFoodItemName(detail.foodItem) }}</td>
               <td>{{ detail.quantity }}</td>
               <td>{{ detail.batchNumber }}</td>

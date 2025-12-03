@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NzTableModule } from 'ng-zorro-antd/table';
@@ -35,7 +35,8 @@ import { FoodItem } from '../../../../core/models/food-item';
     NzDatePickerModule
   ],
   templateUrl: './donaciones.component.html',
-  styleUrls: ['./donaciones.component.css']
+  styleUrls: ['./donaciones.component.css'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class DonacionesComponent implements OnInit {
   donations: Donation[] = [];
@@ -51,7 +52,8 @@ export class DonacionesComponent implements OnInit {
     private donationService: DonationService,
     private donorService: DonorService,
     private foodItemService: FoodItemService,
-    private message: NzMessageService
+    private message: NzMessageService,
+    private cdr: ChangeDetectorRef
   ) { }
 
   ngOnInit(): void {
@@ -73,11 +75,13 @@ export class DonacionesComponent implements OnInit {
           this.donations = [];
         }
         this.loading = false;
+        this.cdr.markForCheck();
       },
       error: () => {
         this.message.error('Error al cargar donaciones');
         this.donations = [];
         this.loading = false;
+        this.cdr.markForCheck();
       }
     });
   }
@@ -86,8 +90,12 @@ export class DonacionesComponent implements OnInit {
     this.donorService.getAll().subscribe({
       next: (data: any) => {
         this.donors = Array.isArray(data) ? data : (data?.content || []);
+        this.cdr.markForCheck();
       },
-      error: () => this.message.error('Error al cargar donantes')
+      error: () => {
+        this.message.error('Error al cargar donantes');
+        this.cdr.markForCheck();
+      }
     });
   }
 
@@ -95,8 +103,12 @@ export class DonacionesComponent implements OnInit {
     this.foodItemService.getAll().subscribe({
       next: (data: any) => {
         this.foodItems = Array.isArray(data) ? data : (data?.content || []);
+        this.cdr.markForCheck();
       },
-      error: () => this.message.error('Error al cargar alimentos')
+      error: () => {
+        this.message.error('Error al cargar alimentos');
+        this.cdr.markForCheck();
+      }
     });
   }
 
@@ -113,10 +125,12 @@ export class DonacionesComponent implements OnInit {
     }
     this.details.push({ ...this.currentDetail });
     this.currentDetail = this.getEmptyDetail();
+    this.cdr.markForCheck();
   }
 
   removeDetail(index: number): void {
     this.details.splice(index, 1);
+    this.cdr.markForCheck();
   }
 
   handleOk(): void {
@@ -136,12 +150,16 @@ export class DonacionesComponent implements OnInit {
         this.isModalVisible = false;
         this.loadDonations();
       },
-      error: () => this.message.error('Error al registrar donación')
+      error: () => {
+        this.message.error('Error al registrar donación');
+        this.cdr.markForCheck();
+      }
     });
   }
 
   handleCancel(): void {
     this.isModalVisible = false;
+    this.cdr.markForCheck();
   }
 
   deleteDonation(id: number): void {
@@ -150,7 +168,10 @@ export class DonacionesComponent implements OnInit {
         this.message.success('Donación eliminada correctamente');
         this.loadDonations();
       },
-      error: () => this.message.error('Error al eliminar donación')
+      error: () => {
+        this.message.error('Error al eliminar donación');
+        this.cdr.markForCheck();
+      }
     });
   }
 
@@ -192,5 +213,13 @@ export class DonacionesComponent implements OnInit {
       batchNumber: '',
       expirationDate: new Date()
     };
+  }
+
+  trackByDonationId(index: number, donation: Donation): number {
+    return donation.idDonation || index;
+  }
+
+  trackByDetailIndex(index: number): number {
+    return index;
   }
 }

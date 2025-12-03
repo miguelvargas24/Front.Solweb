@@ -1,4 +1,4 @@
-<div class="beneficiarios-container">
+<div class="beneficiarios-container" ngSkipHydration>
   <div class="page-title-section">
     <h1 class="page-title">Gestión De Beneficiarios</h1>
     <p class="page-subtitle">Inicio / Registros / Beneficiarios</p>
@@ -25,7 +25,7 @@
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let beneficiary of basicTable.data">
+        <tr *ngFor="let beneficiary of basicTable.data; trackBy: trackByBeneficiaryId">
           <td>
             <nz-tag [nzColor]="beneficiary.type === 'PERSONA_NATURAL' ? 'blue' : 'green'">
               {{ beneficiary.type === 'PERSONA_NATURAL' ? 'Persona Natural' : 'Asociación' }}

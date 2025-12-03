@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NzTableModule } from 'ng-zorro-antd/table';
@@ -29,7 +29,8 @@ import { FoodItem } from '../../../../core/models/food-item';
     NzTagModule
   ],
   templateUrl: './alimentos.component.html',
-  styleUrls: ['./alimentos.component.css']
+  styleUrls: ['./alimentos.component.css'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class AlimentosComponent implements OnInit {
   foodItems: FoodItem[] = [];
@@ -43,7 +44,8 @@ export class AlimentosComponent implements OnInit {
 
   constructor(
     private foodItemService: FoodItemService,
-    private message: NzMessageService
+    private message: NzMessageService,
+    private cdr: ChangeDetectorRef
   ) { }
 
   ngOnInit(): void {
@@ -56,11 +58,13 @@ export class AlimentosComponent implements OnInit {
       next: (data: any) => {
         this.foodItems = Array.isArray(data) ? data : (data?.content || []);
         this.loading = false;
+        this.cdr.markForCheck();
       },
       error: () => {
         this.message.error('Error al cargar alimentos');
         this.foodItems = [];
         this.loading = false;
+        this.cdr.markForCheck();
       }
     });
   }
@@ -85,7 +89,10 @@ export class AlimentosComponent implements OnInit {
           this.isModalVisible = false;
           this.loadFoodItems();
         },
-        error: () => this.message.error('Error al actualizar alimento')
+        error: () => {
+          this.message.error('Error al actualizar alimento');
+          this.cdr.markForCheck();
+        }
       });
     } else {
       this.foodItemService.create(this.currentFoodItem).subscribe({
@@ -94,7 +101,10 @@ export class AlimentosComponent implements OnInit {
           this.isModalVisible = false;
           this.loadFoodItems();
         },
-        error: () => this.message.error('Error al crear alimento')
+        error: () => {
+          this.message.error('Error al crear alimento');
+          this.cdr.markForCheck();
+        }
       });
     }
   }
@@ -109,8 +119,15 @@ export class AlimentosComponent implements OnInit {
         this.message.success('Alimento eliminado correctamente');
         this.loadFoodItems();
       },
-      error: () => this.message.error('Error al eliminar alimento')
+      error: () => {
+        this.message.error('Error al eliminar alimento');
+        this.cdr.markForCheck();
+      }
     });
+  }
+
+  trackByFoodItemId(index: number, item: FoodItem): number {
+    return item.idFoodItem || index;
   }
 
   private getEmptyFoodItem(): FoodItem {

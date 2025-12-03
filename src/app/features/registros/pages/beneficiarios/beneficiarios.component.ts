@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NzTableModule } from 'ng-zorro-antd/table';
@@ -29,7 +29,8 @@ import { Beneficiary } from '../../../../core/models/beneficiary';
     NzTagModule
   ],
   templateUrl: './beneficiarios.component.html',
-  styleUrls: ['./beneficiarios.component.css']
+  styleUrls: ['./beneficiarios.component.css'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class BeneficiariosComponent implements OnInit {
   beneficiaries: Beneficiary[] = [];
@@ -40,7 +41,8 @@ export class BeneficiariosComponent implements OnInit {
 
   constructor(
     private beneficiaryService: BeneficiaryService,
-    private message: NzMessageService
+    private message: NzMessageService,
+    private cdr: ChangeDetectorRef
   ) { }
 
   ngOnInit(): void {
@@ -53,11 +55,13 @@ export class BeneficiariosComponent implements OnInit {
       next: (data: any) => {
         this.beneficiaries = Array.isArray(data) ? data : (data?.content || []);
         this.loading = false;
+        this.cdr.markForCheck();
       },
       error: () => {
         this.message.error('Error al cargar beneficiarios');
         this.beneficiaries = [];
         this.loading = false;
+        this.cdr.markForCheck();
       }
     });
   }
@@ -82,7 +86,10 @@ export class BeneficiariosComponent implements OnInit {
           this.isModalVisible = false;
           this.loadBeneficiaries();
         },
-        error: () => this.message.error('Error al actualizar beneficiario')
+        error: () => {
+          this.message.error('Error al actualizar beneficiario');
+          this.cdr.markForCheck();
+        }
       });
     } else {
       this.beneficiaryService.create(this.currentBeneficiary).subscribe({
@@ -91,7 +98,10 @@ export class BeneficiariosComponent implements OnInit {
           this.isModalVisible = false;
           this.loadBeneficiaries();
         },
-        error: () => this.message.error('Error al crear beneficiario')
+        error: () => {
+          this.message.error('Error al crear beneficiario');
+          this.cdr.markForCheck();
+        }
       });
     }
   }
@@ -106,8 +116,15 @@ export class BeneficiariosComponent implements OnInit {
         this.message.success('Beneficiario eliminado correctamente');
         this.loadBeneficiaries();
       },
-      error: () => this.message.error('Error al eliminar beneficiario')
+      error: () => {
+        this.message.error('Error al eliminar beneficiario');
+        this.cdr.markForCheck();
+      }
     });
+  }
+
+  trackByBeneficiaryId(index: number, beneficiary: Beneficiary): number {
+    return beneficiary.idBeneficiary || index;
   }
 
   private getEmptyBeneficiary(): Beneficiary {

@@ -1,4 +1,4 @@
-<div class="donantes-container">
+<div class="donantes-container" ngSkipHydration>
   <div class="page-title-section">
     <h1 class="page-title">Gestión De Donantes</h1>
     <p class="page-subtitle">Inicio / Registros / Donantes</p>
@@ -25,7 +25,7 @@
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let donor of basicTable.data">
+        <tr *ngFor="let donor of basicTable.data; trackBy: trackByDonorId">
           <td>{{ donor.ruc }}</td>
           <td>{{ donor.businessName }}</td>
           <td>{{ donor.contactName || '-' }}</td>

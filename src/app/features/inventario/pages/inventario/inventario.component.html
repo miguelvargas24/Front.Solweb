@@ -1,4 +1,4 @@
-<div class="inventario-container">
+<div class="inventario-container" ngSkipHydration>
   <div class="page-title-section">
     <h1 class="page-title">Control De Inventario</h1>
     <p class="page-subtitle">Inicio / Inventario</p>
@@ -55,7 +55,7 @@
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let item of basicTable.data">
+        <tr *ngFor="let item of basicTable.data; trackBy: trackByInventoryId">
           <td><strong>{{ getFoodName(item) }}</strong></td>
           <td>{{ item.batchNumber }}</td>
           <td>

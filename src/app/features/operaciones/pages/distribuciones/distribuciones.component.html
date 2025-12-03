@@ -1,4 +1,4 @@
-<div class="distribuciones-container">
+<div class="distribuciones-container" ngSkipHydration>
   <div class="page-title-section">
     <h1 class="page-title">Gestión De Distribuciones</h1>
     <p class="page-subtitle">Inicio / Operaciones / Distribuciones</p>
@@ -25,7 +25,7 @@
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let distribution of basicTable.data">
+        <tr *ngFor="let distribution of basicTable.data; trackBy: trackByDistributionId">
           <td><strong>{{ distribution.distributionCode || '-' }}</strong></td>
           <td>{{ distribution.distributionDate | date:'dd/MM/yyyy' }}</td>
           <td>{{ getBeneficiaryName(distribution) }}</td>
@@ -135,7 +135,7 @@
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let detail of detailsTable.data; let i = index">
+            <tr *ngFor="let detail of detailsTable.data; let i = index; trackBy: trackByDetailIndex">
               <td>{{ getFoodItemName(detail.foodItem) }}</td>
               <td>{{ detail.batchNumber }}</td>
               <td>{{ detail.quantity }}</td>
