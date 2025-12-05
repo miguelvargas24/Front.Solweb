@@ -80,6 +80,47 @@ export class AuthService {
         return permission ? permission.canCreate : false;
     }
 
+    refreshCurrentUser(): Observable<User> {
+        const currentUser = this.getCurrentUser();
+        
+        console.log('=== Refrescando usuario actual ===');
+        console.log('Usuario en localStorage:', currentUser);
+        
+        if (!currentUser || !currentUser.email) {
+            console.error('✗ No hay usuario logueado o no tiene email');
+            throw new Error('No hay usuario logueado');
+        }
+        
+        console.log('Consultando servidor con email:', currentUser.email);
+        
+        return this.http.get<User>(`${this.apiUrl}/me?email=${encodeURIComponent(currentUser.email)}`).pipe(
+            tap(user => {
+                console.log('✓ Usuario recibido del servidor:', user);
+                console.log('  - idUser:', user.idUser);
+                console.log('  - email:', user.email);
+                console.log('  - name:', user.name);
+                
+                if (!user.idUser) {
+                    console.error('✗ ADVERTENCIA: El usuario del servidor no tiene idUser');
+                }
+                
+                if (isPlatformBrowser(this.platformId)) {
+                    // Limpiar localStorage viejo y guardar nuevo
+                    localStorage.removeItem('currentUser');
+                    localStorage.removeItem('userPermissions');
+                    
+                    localStorage.setItem('currentUser', JSON.stringify(user));
+                    console.log('Usuario guardado en localStorage:', JSON.parse(localStorage.getItem('currentUser') || '{}'));
+                    
+                    if (user.profile && user.profile.permissions) {
+                        localStorage.setItem('userPermissions', JSON.stringify(user.profile.permissions));
+                    }
+                    this.currentUserSubject.next(user);
+                }
+            })
+        );
+    }
+
     canUpdate(moduleName: string): boolean {
         const permissions = this.getUserPermissions();
         const permission = permissions.find(p => p.moduleName === moduleName);
